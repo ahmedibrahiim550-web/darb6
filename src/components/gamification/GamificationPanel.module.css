@@ -1,0 +1,283 @@
+/* ══════════════════════════════════════════════
+   GamificationPanel — نظام المكافآت والمتصدرين
+══════════════════════════════════════════════ */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(4px);
+  padding: 20px;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  width: min(480px, 100%);
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 24px 64px rgba(0,0,0,0.3);
+  overflow: hidden;
+  animation: slideUp 0.28s cubic-bezier(0.34,1.56,0.64,1);
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(24px) scale(0.97); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ── Header ── */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px 14px;
+  border-bottom: 1.5px solid var(--border);
+  background: var(--green-bg);
+  flex-shrink: 0;
+}
+
+.title {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--green-d);
+}
+
+.closeBtn {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: var(--surface2);
+  color: var(--text2);
+  cursor: pointer;
+  font-size: 14px;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.2s;
+}
+.closeBtn:hover { background: var(--red-bg); color: var(--red); }
+
+/* ── Rank Card ── */
+.rankCard {
+  margin: 14px 16px 0;
+  background: linear-gradient(135deg, var(--green-d), var(--green-m));
+  border-radius: 14px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: white;
+  flex-shrink: 0;
+}
+
+.rankLeft { display: flex; align-items: center; gap: 12px; }
+.rankAvatar { font-size: 28px; width: 44px; height: 44px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+.rankName { font-size: 15px; font-weight: 800; color: white; margin-bottom: 3px; }
+.rankLevel { font-size: 12px; font-weight: 700; }
+.rankRight { text-align: left; }
+.rankPts { font-size: 24px; font-weight: 900; line-height: 1; }
+.rankPtsLbl { font-size: 11px; opacity: 0.8; margin-bottom: 4px; }
+.rankPos { font-size: 12px; background: rgba(255,255,255,0.2); border-radius: 8px; padding: 2px 8px; display: inline-block; }
+
+/* ── Progress ── */
+.progressWrap {
+  padding: 10px 16px 4px;
+  flex-shrink: 0;
+}
+.progressBar {
+  height: 8px;
+  background: var(--surface2);
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 5px;
+}
+.progressFill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--green-d), var(--green-l));
+  border-radius: 8px;
+  transition: width 0.8s ease;
+}
+.progressLbl {
+  font-size: 11px;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* ── Tabs ── */
+.tabs {
+  display: flex;
+  padding: 10px 16px 0;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.tab {
+  flex: 1;
+  padding: 8px 0;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface2);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: 'Tajawal', sans-serif;
+  transition: all 0.2s;
+}
+.tab:hover { border-color: var(--green-m); color: var(--green-d); }
+.tabActive {
+  background: var(--green-d);
+  color: white;
+  border-color: var(--green-d);
+}
+
+/* ── Badge Grid ── */
+.badgeGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  padding: 12px 16px 16px;
+  overflow-y: auto;
+  flex: 1;
+  scrollbar-width: thin;
+  scrollbar-color: var(--green-d) transparent;
+}
+
+.badge {
+  position: relative;
+  background: var(--surface2);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 12px;
+  text-align: center;
+  transition: all 0.2s;
+  overflow: hidden;
+}
+
+.badgeEarned {
+  background: var(--green-bg);
+  border-color: var(--green-xl);
+  box-shadow: 0 2px 12px rgba(45,90,61,0.12);
+}
+
+.badgeLocked {
+  opacity: 0.6;
+}
+
+.badgeIcon {
+  font-size: 26px;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.badgeName {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.badgeDesc {
+  font-size: 10px;
+  color: var(--muted);
+  line-height: 1.4;
+  margin-bottom: 6px;
+}
+
+.badgePts {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--green-d);
+  background: var(--green-bg);
+  border-radius: 8px;
+  padding: 2px 8px;
+  display: inline-block;
+}
+
+.lockOverlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  background: rgba(0,0,0,0.05);
+  border-radius: 13px;
+}
+
+/* ── Leaderboard ── */
+.lbList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 16px 16px;
+  overflow-y: auto;
+  flex: 1;
+  scrollbar-width: thin;
+  scrollbar-color: var(--green-d) transparent;
+}
+
+.lbRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: var(--surface2);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  transition: all 0.2s;
+}
+
+.lbRow:hover { border-color: var(--green-xl); background: var(--green-bg); }
+
+.lbMe {
+  background: var(--green-bg);
+  border-color: var(--green-m);
+  box-shadow: 0 2px 12px rgba(45,90,61,0.15);
+}
+
+.lbRank {
+  font-size: 18px;
+  font-weight: 900;
+  min-width: 28px;
+  text-align: center;
+}
+
+.lbName {
+  flex: 1;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.meTag {
+  font-size: 10px;
+  background: var(--green-d);
+  color: white;
+  border-radius: 6px;
+  padding: 1px 6px;
+}
+
+.lbLevel {
+  font-size: 11px;
+  font-weight: 700;
+  min-width: 55px;
+  text-align: center;
+}
+
+.lbPts {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--text2);
+  background: var(--surface);
+  border-radius: 8px;
+  padding: 3px 8px;
+  border: 1px solid var(--border);
+}
